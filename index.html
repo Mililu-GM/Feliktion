@@ -1,339 +1,108 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Хроники Эльхара — Стартовая страница</title>
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    body {
-        font-family: 'Georgia', 'Times New Roman', serif;
-        min-height: 100vh;
-        background:
-            radial-gradient(ellipse at top, #2b1d3a 0%, #150c22 40%, #0a0512 100%);
-        color: #e8dcc4;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 60px 20px;
-        position: relative;
-        overflow-x: hidden;
-    }
-
-    /* Звёздное небо */
-    body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image:
-            radial-gradient(1px 1px at 20% 30%, #fff, transparent),
-            radial-gradient(1px 1px at 80% 20%, #fff, transparent),
-            radial-gradient(1px 1px at 60% 70%, #ffe9b0, transparent),
-            radial-gradient(1px 1px at 40% 80%, #fff, transparent),
-            radial-gradient(1px 1px at 10% 60%, #fff, transparent),
-            radial-gradient(1px 1px at 90% 50%, #ffe9b0, transparent),
-            radial-gradient(2px 2px at 75% 85%, #fff, transparent),
-            radial-gradient(2px 2px at 30% 15%, #fff, transparent),
-            radial-gradient(1px 1px at 50% 40%, #fff, transparent),
-            radial-gradient(1px 1px at 15% 90%, #ffe9b0, transparent);
-        background-size: 200% 200%;
-        opacity: 0.6;
-        animation: twinkle 8s ease-in-out infinite alternate;
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    @keyframes twinkle {
-        from { opacity: 0.4; }
-        to   { opacity: 0.9; }
-    }
-
-    /* Светящийся туман снизу */
-    body::after {
-        content: '';
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 300px;
-        background: radial-gradient(ellipse at bottom, rgba(120, 70, 180, 0.25), transparent 70%);
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    .container {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        max-width: 1100px;
-    }
-
-    header {
-        text-align: center;
-        margin-bottom: 70px;
-    }
-
-    .ornament {
-        font-size: 1.4rem;
-        color: #c9a24a;
-        letter-spacing: 1.5rem;
-        margin-bottom: 20px;
-        opacity: 0.8;
-    }
-
-    h1 {
-        font-size: clamp(2rem, 5vw, 3.6rem);
-        font-weight: 400;
-        letter-spacing: 0.15em;
-        color: #f5e8c8;
-        text-shadow:
-            0 0 20px rgba(201, 162, 74, 0.5),
-            0 0 40px rgba(201, 162, 74, 0.2);
-        margin-bottom: 15px;
-        font-variant: small-caps;
-    }
-
-    .subtitle {
-        font-size: 1rem;
-        font-style: italic;
-        color: #a89a7c;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-    }
-
-    .divider {
-        width: 200px;
-        height: 1px;
-        margin: 30px auto 0;
-        background: linear-gradient(90deg, transparent, #c9a24a, transparent);
-        position: relative;
-    }
-
-    .divider::after {
-        content: '✦';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: #150c22;
-        color: #c9a24a;
-        padding: 0 12px;
-        font-size: 0.9rem;
-    }
-
-    /* --- Сетка карточек --- */
-    .menu {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
-    }
-
-    .card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 240px;
-        padding: 30px 28px;
-        text-decoration: none;
-        color: inherit;
-        border-radius: 6px;
-        background: linear-gradient(160deg, rgba(40, 25, 60, 0.85), rgba(20, 10, 30, 0.9));
-        border: 1px solid rgba(201, 162, 74, 0.25);
-        overflow: hidden;
-        transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-        isolation: isolate;
-    }
-
-    /* Каждый блок с уникальным оттенком */
-    .card:nth-child(1)::before { background-image: radial-gradient(circle at 80% 20%, rgba(180, 60, 60, 0.45), transparent 60%); }
-    .card:nth-child(2)::before { background-image: radial-gradient(circle at 80% 20%, rgba(60, 120, 200, 0.45), transparent 60%); }
-    .card:nth-child(3)::before { background-image: radial-gradient(circle at 80% 20%, rgba(70, 170, 100, 0.45), transparent 60%); }
-    .card:nth-child(4)::before { background-image: radial-gradient(circle at 80% 20%, rgba(200, 140, 50, 0.45), transparent 60%); }
-    .card:nth-child(5)::before { background-image: radial-gradient(circle at 80% 20%, rgba(150, 70, 190, 0.45), transparent 60%); }
-
-    /* Внутреннее свечение-пятно */
-    .card::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        opacity: 0.6;
-        z-index: -1;
-        transition: opacity 0.45s ease, transform 0.6s ease;
-    }
-
-    /* Тонкая рамка-подсветка */
-    .card::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border: 1px solid transparent;
-        border-radius: 6px;
-        background: linear-gradient(135deg, rgba(201, 162, 74, 0.6), transparent 40%, transparent 60%, rgba(201, 162, 74, 0.4)) border-box;
-        -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-                mask-composite: exclude;
-        pointer-events: none;
-        opacity: 0.5;
-        transition: opacity 0.4s ease;
-    }
-
-    .card:hover {
-        transform: translateY(-8px);
-        border-color: rgba(201, 162, 74, 0.7);
-        box-shadow:
-            0 20px 40px rgba(0, 0, 0, 0.6),
-            0 0 30px rgba(201, 162, 74, 0.25);
-    }
-
-    .card:hover::before {
-        opacity: 1;
-        transform: scale(1.15);
-    }
-
-    .card:hover::after {
-        opacity: 1;
-    }
-
-    .card-icon {
-        font-size: 2.2rem;
-        color: #c9a24a;
-        margin-bottom: auto;
-        line-height: 1;
-        text-shadow: 0 0 15px rgba(201, 162, 74, 0.5);
-        transition: transform 0.4s ease;
-    }
-
-    .card:hover .card-icon {
-        transform: scale(1.15) rotate(-4deg);
-    }
-
-    .card-title {
-        font-size: 1.35rem;
-        font-weight: 400;
-        letter-spacing: 0.05em;
-        color: #f5e8c8;
-        margin-bottom: 8px;
-        line-height: 1.3;
-    }
-
-    .card-desc {
-        font-size: 0.88rem;
-        color: #a89a7c;
-        font-style: italic;
-        line-height: 1.5;
-        letter-spacing: 0.02em;
-    }
-
-    .card-arrow {
-        position: absolute;
-        top: 30px;
-        right: 28px;
-        font-size: 1.1rem;
-        color: rgba(201, 162, 74, 0.4);
-        transition: all 0.4s ease;
-    }
-
-    .card:hover .card-arrow {
-        color: #c9a24a;
-        transform: translate(4px, -4px);
-    }
-
-    footer {
-        margin-top: 80px;
-        text-align: center;
-        font-size: 0.8rem;
-        color: #6b5f48;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        z-index: 1;
-        position: relative;
-    }
-
-    @media (max-width: 600px) {
-        body { padding: 40px 15px; }
-        header { margin-bottom: 45px; }
-        .ornament { letter-spacing: 0.8rem; }
-        .menu { gap: 20px; }
-        .card { min-height: 200px; padding: 24px 22px; }
-    }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee2c9">
+  <meta name="description" content="Хроники Эльхара — иллюстрированные архивы мира Мерион: история, география, народы и тайные знания.">
+  <title>Хроники Эльхара — Архивы мира Мерион</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="container">
-    <header>
-        <div class="ornament">✦ ✦ ✦</div>
-        <h1>Хроники Эльхара</h1>
-        <p class="subtitle">Архивы мира Мерион</p>
-        <div class="divider"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Хроники Эльхара — на главную">
+        <span class="brand-mark" aria-hidden="true">✥</span>
+        <span class="brand-copy"><strong>Хроники Эльхара</strong><small>Архивы мира Мерион</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b>Меню</b></button>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="Histori_Merion/pervaya-era.html">История Мериона</a>
+        <a href="History/history-elhar.html">История Эльхара</a>
+        <a href="BiblioRionisi/library-rionisia.html">Библиотека</a>
+        <a href="GeografMerion/geography-merion.html">География</a>
+        <a href="Personagi/PersonagiIgrokov.html">Персонажи</a>
+        <a href="Gildii/Gildii.html">Гильдии</a>
+        <a href="Race/race.html">Расы</a>
+      </nav>
+      <a class="header-seal" href="#chapters" aria-label="К разделам">✧</a>
     </header>
 
-    <nav class="menu">
-		<a href="Histori_Merion/pervaya-era.html" class="card">
-            <span class="card-icon">📜</span>
-            <span class="card-arrow">↗</span>
-            <span class="card-title">История Мериона</span>
-            <span class="card-desc">История становления планеты от первой эры до текущего времени</span>
-        </a>
-			
-        <a href="History/history-elhar.html" class="card">
-            <span class="card-icon">📜</span>
-            <span class="card-arrow">↗</span>
-            <span class="card-title">История Эльхара</span>
-            <span class="card-desc">Летописи древних эпох, падение королевств и рождение новых легенд</span>
-        </a>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-art" role="img" aria-label="Олень на скале перед долиной, водопадом и заснеженными горами"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> Иллюстрированная энциклопедия мира Мерион <span></span></p>
+          <h1 id="hero-title">Хроники<br><em>Эльхара</em></h1>
+          <p class="hero-subtitle">Архивы мира Мерион</p>
+          <div class="flourish" aria-hidden="true"><i></i> ❦ <i></i></div>
+          <p class="hero-description">Истории древних эпох, земли за горизонтом,<br class="desktop-only"> народы, знания и наследие Эльхара.</p>
+          <a class="primary-link" href="#chapters">Открыть архив <span>↗</span></a>
+        </div>
+        <div class="hero-caption"><span>Книга первая</span><b>·</b><span>Летописи Мериона</span><b>·</b><span>Издание архива</span></div>
+      </section>
 
-        <a href="BiblioRionisi/library-rionisia.html" class="card">
-            <span class="card-icon">📖</span>
-            <span class="card-arrow">↗</span>
-            <span class="card-title">Библиотека Рионисии Луфар</span>
-            <span class="card-desc">Собрание тайных знаний, гримуаров и запретных трактатов</span>
-        </a>
+      <section class="chapter-section" id="chapters" aria-labelledby="chapter-title">
+        <div class="section-heading">
+          <span class="heading-kicker">Содержание архива</span>
+          <h2 id="chapter-title">Врата в мир Мерион</h2>
+          <p>Выберите главу, чтобы продолжить своё путешествие по хроникам.</p>
+          <div class="heading-rule"><span>✥</span></div>
+        </div>
 
-        <a href="GeografMerion/geography-merion.html" class="card">
-            <span class="card-icon">🗺️</span>
-            <span class="card-arrow">↗</span>
-            <span class="card-title">География Мериона</span>
-            <span class="card-desc">Карты земель, горные хребты, моря и неизведанные края</span>
-        </a>
+        <nav class="chapter-grid" aria-label="Разделы архива">
+          <a class="chapter-card card-history" href="Histori_Merion/pervaya-era.html">
+            <span class="card-image"><img src="assets/images/card-history.jpg" alt="Древние каменные руины на закате"></span>
+            <span class="card-number">I</span><span class="card-icon">⌛</span>
+            <span class="card-copy"><strong>История Мериона</strong><small>От первой эры до нынешних времён</small></span><span class="card-arrow">↗</span>
+          </a>
+          <a class="chapter-card card-elhar" href="History/history-elhar.html">
+            <span class="card-image"><img src="assets/images/hero-deer.jpg" alt="Олень — символ древнего мира Эльхара"></span>
+            <span class="card-number">II</span><span class="card-icon">♜</span>
+            <span class="card-copy"><strong>История Эльхара</strong><small>Летописи эпох и рождение легенд</small></span><span class="card-arrow">↗</span>
+          </a>
+          <a class="chapter-card card-library" href="BiblioRionisi/library-rionisia.html">
+            <span class="card-image"><img src="assets/images/card-library.jpg" alt="Старинная библиотека с книгами и астролябией"></span>
+            <span class="card-number">III</span><span class="card-icon">❧</span>
+            <span class="card-copy"><strong>Библиотека Рионисии Луфар</strong><small>Трактаты, гримуары и тайные знания</small></span><span class="card-arrow">↗</span>
+          </a>
+          <a class="chapter-card card-geography" href="GeografMerion/geography-merion.html">
+            <span class="card-image"><img src="assets/images/card-geography.jpg" alt="Горная долина, река и водопад"></span>
+            <span class="card-number">IV</span><span class="card-icon">✥</span>
+            <span class="card-copy"><strong>География Мериона</strong><small>Земли, горы, моря и неизведанные края</small></span><span class="card-arrow">↗</span>
+          </a>
+          <a class="chapter-card card-characters" href="Personagi/PersonagiIgrokov.html">
+            <span class="card-image"><img src="assets/images/card-characters.jpg" alt="Портреты героев разных народов"></span>
+            <span class="card-number">V</span><span class="card-icon">♙</span>
+            <span class="card-copy"><strong>Персонажи игроков</strong><small>Герои, чьи судьбы меняют мир</small></span><span class="card-arrow">↗</span>
+          </a>
+          <a class="chapter-card card-guilds" href="Gildii/Gildii.html">
+            <span class="card-image"><img src="assets/images/card-guilds.jpg" alt="Геральдический щит древнего ордена"></span>
+            <span class="card-number">VI</span><span class="card-icon">⚜</span>
+            <span class="card-copy"><strong>Гильдии</strong><small>Союзы, ордена и тайные сообщества</small></span><span class="card-arrow">↗</span>
+          </a>
+          <a class="chapter-card card-races" href="Race/race.html">
+            <span class="card-image"><img src="assets/images/card-races.jpg" alt="Представители народов Мериона"></span>
+            <span class="card-number">VII</span><span class="card-icon">❀</span>
+            <span class="card-copy"><strong>Расы</strong><small>Народы, обычаи и наследие</small></span><span class="card-arrow">↗</span>
+          </a>
+        </nav>
+      </section>
 
-        <a href="Personagi/PersonagiIgrokov.html" class="card">
-            <span class="card-icon">⚔️</span>
-            <span class="card-arrow">↗</span>
-            <span class="card-title">Персонажи Игроков</span>
-            <span class="card-desc">Герои, чьи судьбы вплетены в ткань этого мира</span>
-        </a>
-		
-		<a href="Gildii/Gildii.html" class="card">
-            <span class="card-icon">🛡️</span>
-            <span class="card-arrow">↗</span>
-            <span class="card-title">Гильдии</span>
-            <span class="card-desc">Сообщества, что творят историю Эльхара открыто или из Тени</span>
-        </a>
-		
-		<a href="Race/race.html" class="card">
-			<span class="card-icon">🧝</span>
-			<span class="card-arrow">↗</span>
-			<span class="card-title">Расы</span>
-			<span class="card-desc">Народы Мериона, их обычаи, наследие и особенности</span>
-		</a>
+      <section class="archive-note" aria-label="Об архиве">
+        <div class="note-ornament" aria-hidden="true">❦</div>
+        <div><span class="heading-kicker">Из летописей хранителей</span><p>«Всякая история начинается с имени, всякая карта — с шага, а всякая легенда ждёт того, кто откроет её страницы».</p></div>
+        <div class="note-stamp">АРХИВ<br><strong>МЕРИОНА</strong><br>✥</div>
+      </section>
+    </main>
 
-       <!--<a href="npc.html" class="card">
-            <span class="card-icon">🎭</span>
-            <span class="card-arrow">↗</span>
-            <span class="card-title">НПС</span>
-            <span class="card-desc">Мастера, торговцы, союзники и враги, встречающиеся на пути</span>
-        </a>-->
-    </nav>
-
-    <footer>✦ Добро пожаловать в архив ✦</footer>
-</div>
-
+    <footer class="site-footer"><span>✥</span><p>Хроники Эльхара <i>·</i> Архивы мира Мерион</p><span>✥</span></footer>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
