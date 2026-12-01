@@ -1,108 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eee2c9">
-  <meta name="description" content="Хроники Эльхара — иллюстрированные архивы мира Мерион: история, география, народы и тайные знания.">
-  <title>Хроники Эльхара — Архивы мира Мерион</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efe3ca">
+<title>Хроники Эльхара — Архивы мира Мерион</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/codex-theme.css">
+<link rel="stylesheet" href="assets/css/codex-polish.css">
 </head>
-<body>
-  <div class="paper-grain" aria-hidden="true"></div>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Хроники Эльхара — на главную">
-        <span class="brand-mark" aria-hidden="true">✥</span>
-        <span class="brand-copy"><strong>Хроники Эльхара</strong><small>Архивы мира Мерион</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b>Меню</b></button>
-      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
-        <a href="Histori_Merion/pervaya-era.html">История Мериона</a>
-        <a href="History/history-elhar.html">История Эльхара</a>
-        <a href="BiblioRionisi/library-rionisia.html">Библиотека</a>
-        <a href="GeografMerion/geography-merion.html">География</a>
-        <a href="Personagi/PersonagiIgrokov.html">Персонажи</a>
-        <a href="Gildii/Gildii.html">Гильдии</a>
-        <a href="Race/race.html">Расы</a>
-      </nav>
-      <a class="header-seal" href="#chapters" aria-label="К разделам">✧</a>
-    </header>
-
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-art" role="img" aria-label="Олень на скале перед долиной, водопадом и заснеженными горами"></div>
-        <div class="hero-vignette"></div>
-        <div class="hero-content">
-          <p class="eyebrow"><span></span> Иллюстрированная энциклопедия мира Мерион <span></span></p>
-          <h1 id="hero-title">Хроники<br><em>Эльхара</em></h1>
-          <p class="hero-subtitle">Архивы мира Мерион</p>
-          <div class="flourish" aria-hidden="true"><i></i> ❦ <i></i></div>
-          <p class="hero-description">Истории древних эпох, земли за горизонтом,<br class="desktop-only"> народы, знания и наследие Эльхара.</p>
-          <a class="primary-link" href="#chapters">Открыть архив <span>↗</span></a>
-        </div>
-        <div class="hero-caption"><span>Книга первая</span><b>·</b><span>Летописи Мериона</span><b>·</b><span>Издание архива</span></div>
-      </section>
-
-      <section class="chapter-section" id="chapters" aria-labelledby="chapter-title">
-        <div class="section-heading">
-          <span class="heading-kicker">Содержание архива</span>
-          <h2 id="chapter-title">Врата в мир Мерион</h2>
-          <p>Выберите главу, чтобы продолжить своё путешествие по хроникам.</p>
-          <div class="heading-rule"><span>✥</span></div>
-        </div>
-
-        <nav class="chapter-grid" aria-label="Разделы архива">
-          <a class="chapter-card card-history" href="Histori_Merion/pervaya-era.html">
-            <span class="card-image"><img src="assets/images/card-history.jpg" alt="Древние каменные руины на закате"></span>
-            <span class="card-number">I</span><span class="card-icon">⌛</span>
-            <span class="card-copy"><strong>История Мериона</strong><small>От первой эры до нынешних времён</small></span><span class="card-arrow">↗</span>
-          </a>
-          <a class="chapter-card card-elhar" href="History/history-elhar.html">
-            <span class="card-image"><img src="assets/images/hero-deer.jpg" alt="Олень — символ древнего мира Эльхара"></span>
-            <span class="card-number">II</span><span class="card-icon">♜</span>
-            <span class="card-copy"><strong>История Эльхара</strong><small>Летописи эпох и рождение легенд</small></span><span class="card-arrow">↗</span>
-          </a>
-          <a class="chapter-card card-library" href="BiblioRionisi/library-rionisia.html">
-            <span class="card-image"><img src="assets/images/card-library.jpg" alt="Старинная библиотека с книгами и астролябией"></span>
-            <span class="card-number">III</span><span class="card-icon">❧</span>
-            <span class="card-copy"><strong>Библиотека Рионисии Луфар</strong><small>Трактаты, гримуары и тайные знания</small></span><span class="card-arrow">↗</span>
-          </a>
-          <a class="chapter-card card-geography" href="GeografMerion/geography-merion.html">
-            <span class="card-image"><img src="assets/images/card-geography.jpg" alt="Горная долина, река и водопад"></span>
-            <span class="card-number">IV</span><span class="card-icon">✥</span>
-            <span class="card-copy"><strong>География Мериона</strong><small>Земли, горы, моря и неизведанные края</small></span><span class="card-arrow">↗</span>
-          </a>
-          <a class="chapter-card card-characters" href="Personagi/PersonagiIgrokov.html">
-            <span class="card-image"><img src="assets/images/card-characters.jpg" alt="Портреты героев разных народов"></span>
-            <span class="card-number">V</span><span class="card-icon">♙</span>
-            <span class="card-copy"><strong>Персонажи игроков</strong><small>Герои, чьи судьбы меняют мир</small></span><span class="card-arrow">↗</span>
-          </a>
-          <a class="chapter-card card-guilds" href="Gildii/Gildii.html">
-            <span class="card-image"><img src="assets/images/card-guilds.jpg" alt="Геральдический щит древнего ордена"></span>
-            <span class="card-number">VI</span><span class="card-icon">⚜</span>
-            <span class="card-copy"><strong>Гильдии</strong><small>Союзы, ордена и тайные сообщества</small></span><span class="card-arrow">↗</span>
-          </a>
-          <a class="chapter-card card-races" href="Race/race.html">
-            <span class="card-image"><img src="assets/images/card-races.jpg" alt="Представители народов Мериона"></span>
-            <span class="card-number">VII</span><span class="card-icon">❀</span>
-            <span class="card-copy"><strong>Расы</strong><small>Народы, обычаи и наследие</small></span><span class="card-arrow">↗</span>
-          </a>
-        </nav>
-      </section>
-
-      <section class="archive-note" aria-label="Об архиве">
-        <div class="note-ornament" aria-hidden="true">❦</div>
-        <div><span class="heading-kicker">Из летописей хранителей</span><p>«Всякая история начинается с имени, всякая карта — с шага, а всякая легенда ждёт того, кто откроет её страницы».</p></div>
-        <div class="note-stamp">АРХИВ<br><strong>МЕРИОНА</strong><br>✥</div>
-      </section>
-    </main>
-
-    <footer class="site-footer"><span>✥</span><p>Хроники Эльхара <i>·</i> Архивы мира Мерион</p><span>✥</span></footer>
+<body class="home-page">
+<div class="home-wrap">
+<header class="home-header">
+  <a class="brand" href="index.html"><span class="brand-mark">✥</span><span><b>Хроники Эльхара</b><small>Архивы мира Мерион</small></span></a>
+  <nav class="home-nav" aria-label="Основная навигация">
+    <a href="Histori_Merion/pervaya-era.html">История Мериона</a>
+    <a href="History/history-elhar.html">История Эльхара</a>
+    <a href="BiblioRionisi/library-rionisia.html">Библиотека</a>
+    <a href="GeografMerion/geography-merion.html">География</a>
+    <a href="Personagi/PersonagiIgrokov.html">Персонажи</a>
+    <a href="Gildii/Gildii.html">Гильдии</a>
+    <a href="Race/race.html">Расы</a>
+  </nav>
+  <button class="mobile-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+</header>
+<main>
+<section class="hero-panel">
+  <div class="hero-copy">
+    <div class="eyebrow">Иллюстрированная энциклопедия мира</div>
+    <h1>Хроники<br>Эльхара</h1>
+    <p class="hero-subtitle">Архивы мира Мерион</p>
+    <div class="ornament-rule"><span>✦ ❦ ✦</span></div>
+    <p class="hero-description">Истории древних эпох, земли за горизонтом, народы и их наследие — собранные в едином архиве мира Мерион.</p>
+    <a class="hero-cta" href="#archive">Открыть архив <span>→</span></a>
   </div>
-  <script src="script.js"></script>
-</body>
-</html>
+  <div class="hero-caption">Книга мира · Том первый</div>
+</section>
+<section class="archive-intro" id="archive">
+  <div class="section-kicker">Путеводитель по архиву</div>
+  <h2>Исследуйте мир Мерион</h2>
+  <p>Выберите раздел, чтобы начать путешествие по хроникам, картам и знаниям Эльхара.</p>
+</section>
+<nav class="archive-grid" aria-label="Разделы архива">
+  <a class="archive-card art-history" href="Histori_Merion/pervaya-era.html"><span class="card-number">I</span><span class="card-art"></span><span class="card-text"><b>История Мериона</b><small>Эпохи, события и становление мира</small></span><span class="card-arrow">↗</span></a>
+  <a class="archive-card art-elhar" href="History/history-elhar.html"><span class="card-number">II</span><span class="card-art"></span><span class="card-text"><b>История Эльхара</b><small>Летописи, легенды и древние роды</small></span><span class="card-arrow">↗</span></a>
+  <a class="archive-card art-library" href="BiblioRionisi/library-rionisia.html"><span class="card-number">III</span><span class="card-art"></span><span class="card-text"><b>Библиотека Риониссии Луфар</b><small>Трактаты, гримуары и тайные знания</small></span><span class="card-arrow">↗</span></a>
+  <a class="archive-card art-geography" href="GeografMerion/geography-merion.html"><span class="card-number">IV</span><span class="card-art"></span><span class="card-text"><b>География Мериона</b><small>Континенты, города и неизведанные земли</small></span><span class="card-arrow">↗</span></a>
+  <a class="archive-card art-characters" href="Personagi/PersonagiIgrokov.html"><span class="card-number">V</span><span class="card-art"></span><span class="card-text"><b>Персонажи игроков</b><small>Герои и истории их судеб</small></span><span class="card-arrow">↗</span></a>
+  <a class="archive-card art-guilds" href="Gildii/Gildii.html"><span class="card-number">VI</span><span class="card-art"></span><span class="card-text"><b>Гильдии</b><small>Союзы, ордена и сообщества</small></span><span class="card-arrow">↗</span></a>
+  <a class="archive-card art-races" href="Race/race.html"><span class="card-number">VII</span><span class="card-art"></span><span class="card-text"><b>Расы Мериона</b><small>Народы, культура и наследие</small></span><span class="card-arrow">↗</span></a>
+</nav>
+<section class="quote-panel"><span class="quote-mark">❦</span><p>«Память мира живёт не в камне и не в чернилах — она живёт в тех, кто продолжает читать его историю».</p><small>Из предисловия к Хроникам Эльхара</small></section>
+</main>
+<footer class="home-footer"><span>✦</span> Хроники Эльхара · Архивы мира Мерион <span>✦</span></footer>
+</div>
+
+<script src="assets/js/codex-theme.js" data-root=""></script>
+</body></html>
