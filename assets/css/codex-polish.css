@@ -1,0 +1,105 @@
+/* ── Codex art direction / layout hardening ───────────────────────── */
+:root{
+ --paper:#f4ead7;--paper2:#e8d7b8;--paper-light:#fff9ed;
+ --ink:#2b1b12;--ink-soft:#59412d;--wine:#682b32;--wine-dark:#431c24;
+ --gold:#a77b43;--gold-light:#d0b27d;--line:#c8ad83;
+ --shadow:rgba(54,34,19,.16);
+ --content-width:1240px;
+}
+html{width:100%;max-width:100%;overflow-x:hidden;scroll-padding-top:18px}
+body{width:100%;max-width:100%;overflow-x:hidden;color:var(--ink)!important;background-color:#d8c6a5!important}
+body,body *{min-width:0}
+img,svg,video,canvas,iframe{max-width:100%}
+img{height:auto;object-fit:cover}
+.page, .wrap, .container, .content, .main-content, main:not(.home-main){width:min(var(--content-width),calc(100% - 32px));max-width:var(--content-width);margin-left:auto!important;margin-right:auto!important}
+.page{padding:clamp(20px,4vw,48px)!important;background:linear-gradient(rgba(255,250,239,.95),rgba(247,237,218,.97)),url('../images/parchment-texture.svg')!important;position:relative;isolation:isolate}
+.page:before{content:"";position:absolute;inset:9px;pointer-events:none;border:1px solid rgba(167,123,67,.28);z-index:-1}
+/* Headers are separate illustrated plates; text sits on a solid parchment panel. */
+header.hero{position:relative;isolation:isolate;overflow:hidden;width:min(var(--content-width),calc(100% - 32px));max-width:var(--content-width);margin:18px auto 0;padding:clamp(30px,5vw,66px) clamp(18px,4vw,54px)!important;text-align:center;border:1px solid var(--gold)!important;border-top:4px solid var(--wine)!important;border-bottom:1px solid var(--gold)!important;background-color:var(--paper-light)!important;box-shadow:0 8px 24px var(--shadow)!important}
+header.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--codex-hero-art,url('../images/plate-ruins.webp'));background-position:center 42%;background-size:cover;opacity:.38}
+header.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,249,236,.97),rgba(255,249,236,.88) 45%,rgba(255,249,236,.65));pointer-events:none}
+header.hero h1{display:inline-block;max-width:100%;margin:0 auto .45em!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--wine-dark)!important;text-shadow:0 1px 0 #fff8e9!important;font-size:clamp(1.75rem,4.2vw,3.35rem)!important;line-height:1.12!important;letter-spacing:.015em!important;overflow-wrap:anywhere;hyphens:auto}
+header.hero p{max-width:760px;margin:0 auto!important;color:#513b29!important;font-size:clamp(.95rem,1.5vw,1.12rem)!important;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+h1,h2,h3,h4,h5,h6{max-width:100%;overflow-wrap:anywhere;hyphens:auto;line-height:1.22}
+h1:not(.hero h1){font-size:clamp(1.65rem,3.4vw,2.55rem)!important;line-height:1.18!important;padding:clamp(.75rem,2vw,1.25rem)!important;color:var(--wine-dark)!important;background:linear-gradient(135deg,#fff8eb,#ead8b8)!important;border:1px solid var(--gold)!important;border-top:3px solid var(--wine)!important;border-bottom:2px solid var(--wine)!important;text-shadow:0 1px 0 white!important;box-shadow:0 5px 16px var(--shadow)!important}
+h2{font-size:clamp(1.18rem,2.5vw,1.65rem)!important;color:var(--wine-dark)!important;background:linear-gradient(90deg,rgba(104,43,50,.09),rgba(167,123,67,.07))!important;border-color:rgba(167,123,67,.45)!important;text-shadow:none!important;line-height:1.25!important}
+h3{font-size:clamp(1.02rem,2vw,1.25rem)!important;color:var(--wine-dark)!important;background:linear-gradient(90deg,rgba(104,43,50,.07),rgba(167,123,67,.05))!important;text-shadow:none!important}
+p,li,td,th,dd,dt,label,figcaption,small{overflow-wrap:anywhere;word-break:normal}
+p,li,td,dd{color:var(--ink)!important}
+a{overflow-wrap:anywhere}
+/* Avoid white-on-image titles and fixed-width layouts. */
+.top-nav,.nav-bar,.navbar,.codex-global-nav{max-width:calc(100% - 28px);width:min(var(--content-width),calc(100% - 28px));margin-left:auto!important;margin-right:auto!important;flex-wrap:wrap}
+.codex-global-nav{gap:12px;padding:10px clamp(10px,2vw,18px)!important;background:linear-gradient(135deg,#fff8eb,#ead8bb)!important;border:1px solid var(--gold)!important;border-top:4px solid var(--wine)!important}
+.codex-global-nav .codex-brand{white-space:normal;line-height:1.15;max-width:42%}
+.codex-global-nav .codex-links{min-width:0;flex-wrap:wrap;gap:3px}
+.codex-global-nav .codex-links a{white-space:normal;text-align:center;line-height:1.25;padding:7px 8px!important;font-size:clamp(.72rem,.9vw,.86rem)!important}
+.back-btn,.global-back{position:relative!important;top:auto!important;left:auto!important;right:auto!important;display:inline-flex!important;margin:0 0 14px!important;transform:none!important}
+.back-btn{background:rgba(255,249,237,.94)!important;color:var(--wine)!important;border:1px solid var(--gold)!important;box-shadow:0 2px 8px var(--shadow)!important}
+/* Cards: illustrated engraved plates with a stable caption zone. */
+.codex-card-grid,.menu,.cards,.card-grid,.archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:clamp(12px,1.8vw,22px);align-items:stretch}
+.codex-card-grid>.card,.race-section .card,.region-card,.menu>.card,.card-grid>.card,.codex-illustrated-card{display:flex!important;flex-direction:column!important;align-self:stretch;min-height:0!important;height:100%;padding:0!important;overflow:hidden!important;background:linear-gradient(180deg,#fff9ed,#efe0c5)!important;border:1px solid var(--gold)!important;border-radius:4px!important;box-shadow:0 5px 15px var(--shadow)!important;color:var(--ink)!important;transition:transform .25s ease,box-shadow .25s ease}
+.codex-card-grid>.card:hover,.race-section .card:hover,.region-card:hover,.menu>.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(57,34,17,.22)!important}
+.codex-card-art{display:block;width:100%;height:clamp(132px,16vw,190px);flex:0 0 auto;background-position:center 38%;background-size:cover;border-bottom:1px solid var(--gold);position:relative;overflow:hidden}
+.codex-card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,21,13,.02),rgba(35,21,13,.18));pointer-events:none}
+.codex-illustrated-card h2,.codex-illustrated-card h3,.codex-illustrated-card p,.codex-illustrated-card .type,.codex-illustrated-card .card-title,.codex-illustrated-card .card-desc{margin-left:16px!important;margin-right:16px!important}
+.codex-illustrated-card h2,.codex-illustrated-card h3{margin-top:13px!important;margin-bottom:6px!important;padding:.35rem 0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:clamp(1.05rem,1.6vw,1.3rem)!important;color:var(--wine-dark)!important}
+.codex-illustrated-card p{margin-top:0!important;margin-bottom:16px!important;line-height:1.55!important;color:#3e2d20!important;font-size:.94rem}
+.codex-illustrated-card .type{display:block;margin-top:0!important;margin-bottom:5px!important;color:#765a3a!important;font-size:.72rem!important;letter-spacing:.1em;text-transform:uppercase;line-height:1.35}
+/* Existing custom content cards and info blocks. */
+.intro,.toc,blockquote,.stat-block,.note,.content-box,.info-box,.panel,.race-section,.section-card{max-width:100%;overflow-wrap:anywhere}
+.intro,.toc,blockquote,.stat-block,.content-box,.info-box,.panel{background:rgba(255,249,237,.92)!important;border-color:var(--line)!important;color:var(--ink)!important;box-shadow:0 4px 15px var(--shadow)!important}
+.intro p,blockquote p,.stat-block p{color:var(--ink)!important}
+/* Tables and wide media must remain inside the reading column. */
+table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;table-layout:auto}
+th,td{white-space:normal;overflow-wrap:anywhere;min-width:70px}
+pre,code{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+figure{max-width:100%;margin:1.25rem auto!important}
+figure img,.img-wide img{width:100%;height:auto;display:block}
+.img-wide{max-width:100%;overflow:hidden}
+/* Distinct section artwork; pale vellum veil keeps headings readable. */
+body[data-codex-section="history"]{--codex-hero-art:url('../images/plate-ruins.webp')}
+body[data-codex-section="elhar"]{--codex-hero-art:url('../images/elhara-hero.jpg')}
+body[data-codex-section="library"]{--codex-hero-art:url('../images/plate-library.webp')}
+body[data-codex-section="geography"]{--codex-hero-art:url('../images/plate-mountains.webp')}
+body[data-codex-section="characters"]{--codex-hero-art:url('../images/plate-peoples.webp')}
+body[data-codex-section="guilds"]{--codex-hero-art:url('../images/plate-heraldry.webp')}
+body[data-codex-section="races"]{--codex-hero-art:url('../images/plate-peoples.webp')}
+/* Homepage menu image crop, decorative frame and title fit. */
+.archive-card{min-width:0;min-height:270px!important;overflow:hidden;border:1px solid var(--gold)!important;outline:1px solid rgba(255,249,237,.6);outline-offset:-5px}
+.archive-card:nth-child(-n+3){min-height:292px!important}
+.card-art{background-size:cover;background-position:center!important}
+.card-text{min-width:0;min-height:94px!important;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.card-text b{font-size:clamp(.92rem,1.25vw,1.12rem)!important;line-height:1.23!important;overflow-wrap:anywhere;hyphens:auto}
+.card-text small{font-size:clamp(.72rem,.9vw,.82rem)!important;line-height:1.35!important;overflow-wrap:anywhere}
+/* Responsive composition and touch targets. */
+@media(max-width:900px){
+ .codex-global-nav{align-items:center}
+ .codex-global-nav .codex-brand{max-width:calc(100% - 130px)}
+ .codex-global-nav .codex-toggle{display:block;margin-left:auto}
+ .codex-global-nav .codex-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch}
+ .codex-global-nav.is-open .codex-links{display:flex}
+ .codex-global-nav .codex-links a{text-align:left;padding:10px 12px!important}
+ .page,.wrap,.container,.content,.main-content,main:not(.home-main){width:calc(100% - 24px)!important}
+}
+@media(max-width:600px){
+ body{font-size:16px!important;line-height:1.65!important}
+ header.hero{width:calc(100% - 18px);padding:30px 16px!important;margin-top:10px}
+ header.hero:after{background:rgba(255,249,237,.88)}
+ .page{padding:18px 14px 30px!important;margin:10px auto!important}
+ .wrap{padding:16px 10px 36px!important}
+ .codex-card-grid,.menu,.cards,.card-grid,.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .codex-card-art{height:125px}
+ .codex-illustrated-card h2,.codex-illustrated-card h3,.codex-illustrated-card p,.codex-illustrated-card .type{margin-left:11px!important;margin-right:11px!important}
+ .codex-illustrated-card p{font-size:.85rem!important;line-height:1.45!important}
+ .codex-illustrated-card h2,.codex-illustrated-card h3{font-size:1rem!important}
+ .archive-card,.archive-card:nth-child(-n+3){min-height:220px!important}
+ .card-text{min-height:88px!important;padding:9px 24px 9px 10px!important}
+ .back-btn{font-size:.78rem!important;padding:7px 10px!important}
+}
+@media(max-width:390px){
+ .codex-card-grid,.menu,.cards,.card-grid,.archive-grid{grid-template-columns:minmax(0,1fr)}
+ .codex-card-art{height:170px}
+ .archive-card,.archive-card:nth-child(-n+3){min-height:250px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff!important}.codex-global-nav,.home-header,.home-footer{display:none!important}.page{box-shadow:none!important}}

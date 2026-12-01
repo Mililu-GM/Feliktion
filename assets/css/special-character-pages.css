@@ -1,0 +1,76 @@
+/* Bespoke navigation for the two character pages; the original page skins stay untouched. */
+.codex-special-nav{
+  position:relative;z-index:20;width:min(1180px,calc(100% - 24px));margin:12px auto 18px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 15px;
+  border-radius:5px;box-shadow:0 8px 26px rgba(0,0,0,.32);
+  font-family:Georgia,'Times New Roman',serif;
+}
+.codex-special-nav .codex-brand{display:flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none!important;font-weight:700;line-height:1.15}
+.codex-special-nav .codex-brand-mark{font-size:1.55rem}
+.codex-special-nav .codex-brand small{display:block;font-size:.68rem;letter-spacing:.08em;font-weight:400;opacity:.8}
+.codex-special-nav .codex-links{display:flex;align-items:center;justify-content:flex-end;flex:1;flex-wrap:wrap;gap:3px}
+.codex-special-nav .codex-links a{display:block;padding:7px 9px;border:1px solid transparent!important;border-radius:3px;text-decoration:none!important;font-size:.82rem;line-height:1.25;text-align:center;white-space:normal}
+.codex-special-nav .codex-toggle{display:none;cursor:pointer;font:inherit}
+body[data-special-page="barsodi"]{padding:0 12px 40px!important;display:flex;flex-direction:column;align-items:center}
+body[data-special-page="barsodi"] .codex-special-nav{background:linear-gradient(135deg,#26070d,#4b0d16 58%,#22050a);border:1px solid rgba(232,184,115,.72);border-top:3px solid #e8b873;color:#f6d9aa}
+body[data-special-page="barsodi"] .codex-special-nav .codex-brand{color:#ffe0a9!important}
+body[data-special-page="barsodi"] .codex-special-nav .codex-brand-mark{color:#e8b873}
+body[data-special-page="barsodi"] .codex-special-nav .codex-links a{color:#f1d3a4!important}
+body[data-special-page="barsodi"] .codex-special-nav .codex-links a:hover,
+body[data-special-page="barsodi"] .codex-special-nav .codex-links a[aria-current="page"]{color:#fff0d3!important;background:rgba(255,178,86,.12);border-color:rgba(232,184,115,.45)!important}
+body[data-special-page="barsodi"] .codex-special-nav .codex-toggle{background:#5b101b;color:#ffe4b9;border:1px solid #c9975a;padding:7px 11px}
+body[data-special-page="barsodi"] .back-btn{position:relative!important;top:auto!important;left:auto!important;display:inline-flex!important;align-self:flex-start;margin:0 auto 10px max(12px,calc((100% - 920px)/2))!important}
+body[data-special-page="barsodi"] .scroll{width:min(920px,calc(100% - 12px));max-width:920px;margin:12px auto 55px;padding:clamp(28px,5vw,56px) clamp(18px,5vw,48px) 60px;overflow:hidden}
+body[data-special-page="barsodi"] .scroll h1,body[data-special-page="barsodi"] .scroll h2,body[data-special-page="barsodi"] .scroll h3{max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+body[data-special-page="barsodi"] .params{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 22px}
+body[data-special-page="barsodi"] .param{min-width:0;flex-wrap:wrap}
+body[data-special-page="barsodi"] .param dt{white-space:normal}
+body[data-special-page="barsodi"] .section-title span{white-space:normal;text-align:center}
+body[data-special-page="barsodi"] .ability{padding-left:clamp(48px,7vw,66px);overflow-wrap:anywhere}
+
+body[data-special-page="gadrifiliy"]{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding:14px 12px 42px!important;gap:0}
+body[data-special-page="gadrifiliy"] .codex-special-nav{background:linear-gradient(135deg,#080d26,#151b3d 58%,#090d24);border:1px solid rgba(197,160,89,.75);border-top:3px solid #d6b66e;color:#f4e3b8}
+body[data-special-page="gadrifiliy"] .codex-special-nav .codex-brand{color:#f3e5c4!important}
+body[data-special-page="gadrifiliy"] .codex-special-nav .codex-brand-mark{color:#d8b96f}
+body[data-special-page="gadrifiliy"] .codex-special-nav .codex-links a{color:#e8dfc9!important}
+body[data-special-page="gadrifiliy"] .codex-special-nav .codex-links a:hover,
+body[data-special-page="gadrifiliy"] .codex-special-nav .codex-links a[aria-current="page"]{color:#fff2c7!important;background:rgba(197,160,89,.14);border-color:rgba(197,160,89,.5)!important}
+body[data-special-page="gadrifiliy"] .codex-special-nav .codex-toggle{background:#172044;color:#f7e8bd;border:1px solid #c5a059;padding:7px 11px}
+body[data-special-page="gadrifiliy"] .back-btn{position:relative!important;top:auto!important;left:auto!important;align-self:flex-start;margin:0 auto 10px max(12px,calc((100% - 950px)/2))!important}
+body[data-special-page="gadrifiliy"] .grimoire{width:min(950px,calc(100% - 12px));max-width:950px;margin:8px auto 0;padding:clamp(10px,2vw,20px);overflow:hidden}
+body[data-special-page="gadrifiliy"] .pages{padding:clamp(22px,5vw,64px);overflow:hidden}
+body[data-special-page="gadrifiliy"] .title-page h1{font-size:clamp(1.9rem,5vw,3.5rem);line-height:1.12;overflow-wrap:anywhere}
+body[data-special-page="gadrifiliy"] .iteration-title{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.2;overflow-wrap:anywhere}
+body[data-special-page="gadrifiliy"] .section-block h2{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.2;overflow-wrap:anywhere}
+body[data-special-page="gadrifiliy"] p,body[data-special-page="gadrifiliy"] li{overflow-wrap:anywhere;word-break:normal}
+body[data-special-page="gadrifiliy"] .image-frame{max-width:100%;}
+body[data-special-page="gadrifiliy"] .image-frame img{width:100%;height:auto}
+body[data-special-page="gadrifiliy"] .quote{padding:0 clamp(12px,4vw,48px);font-size:clamp(1.15rem,2.8vw,1.7rem)}
+
+@media(max-width:900px){
+ .codex-special-nav{gap:10px}
+ .codex-special-nav .codex-brand{max-width:calc(100% - 135px);white-space:normal}
+ .codex-special-nav .codex-toggle{display:block;margin-left:auto}
+ .codex-special-nav .codex-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch}
+ .codex-special-nav.is-open .codex-links{display:flex}
+ .codex-special-nav .codex-links a{text-align:left;padding:10px 12px}
+}
+@media(max-width:600px){
+ body[data-special-page="barsodi"]{padding:0 7px 24px!important}
+ body[data-special-page="barsodi"] .scroll{width:100%;padding:28px 16px 42px;margin-top:8px}
+ body[data-special-page="barsodi"] .params{padding:16px 14px;grid-template-columns:minmax(0,1fr)}
+ body[data-special-page="barsodi"] .section-title{gap:8px;letter-spacing:.08em}
+ body[data-special-page="barsodi"] .section-title span{font-size:.92em}
+ body[data-special-page="gadrifiliy"]{padding:10px 6px 26px!important}
+ body[data-special-page="gadrifiliy"] .grimoire{width:100%;padding:8px}
+ body[data-special-page="gadrifiliy"] .pages{padding:24px 16px}
+ body[data-special-page="gadrifiliy"] .pages::before{left:8px}
+ body[data-special-page="gadrifiliy"] .title-page{padding-bottom:1.7rem;margin-bottom:1.7rem}
+ body[data-special-page="gadrifiliy"] .quote{padding:0 12px}
+}
+@media(max-width:380px){
+ .codex-special-nav{width:calc(100% - 12px);padding:9px 10px}
+ .codex-special-nav .codex-brand{font-size:.9rem}
+ body[data-special-page="barsodi"] .scroll{padding:24px 12px 36px}
+ body[data-special-page="gadrifiliy"] .pages{padding:20px 12px}
+}
