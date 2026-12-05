@@ -4,6 +4,7 @@
             --parchment-dark: #dcccb0;
             --gold: #c5a059;
             --gold-bright: #ffd700;
+			--red-comment: #FF0000;
             --text-dark: #1c1814;
             --text-muted: #4a3b2c;
             --font-title: 'Cinzel', serif;
@@ -249,7 +250,7 @@
         /* Метка освоенной способности / выполненного пункта */
         .acquired {
             display: inline-block;
-            color: var(--gold-bright);
+            color: var(--red-comment);
             font-weight: 700;
             font-size: 1.1rem;
             margin-left: 6px;
