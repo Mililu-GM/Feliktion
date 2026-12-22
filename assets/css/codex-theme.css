@@ -154,7 +154,7 @@ body:not(.home-page) .hero:after{
 .art-elhar .card-art{background-image:url('../images/elhara-hero.jpg');background-position:22% center}
 .art-library .card-art{background-image:url('../images/library-archive.jpg')}
 .art-geography .card-art{background-image:url('../images/geography-mountains.jpg')}
-.art-characters .card-art{background-image:url('../images/races-portraits.jpg')}
+.art-characters .card-art{background-image:url('../images/personagi.png')}
 .art-guilds .card-art{background-image:url('../images/guild-heraldry.jpg')}
 .art-races .card-art{background-image:url('../images/races-portraits.jpg');background-position:60% center}
 .card-number{position:absolute;top:10px;left:12px;z-index:2;padding:3px 8px;background:rgba(250,244,231,.9);border:1px solid var(--gold);color:var(--wine);font:italic 1rem 'Playfair Display',serif}
