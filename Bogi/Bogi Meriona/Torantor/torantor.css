@@ -1,0 +1,33 @@
+/* Отдельная палитра и оформление страницы Торантора; общая сетка берётся из style.css */
+.tor-hero{background:#211b19;color:#f6ead7;isolation:isolate}
+.tor-hero:before{display:none}
+.tor-hero .hero-copy{z-index:3}
+.tor-hero h1{color:#e9d8b8;text-shadow:0 6px 25px #000b}
+.tor-hero .hero-rule{background:#c08a4d}
+.tor-hero .kicker,.tor-hero .hero-note{color:#d8aa6d}
+.mountain-art{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 70% 82%,#a34f24 0,rgba(117,49,26,.42) 15%,transparent 42%),linear-gradient(115deg,#171514 0%,#28201d 48%,#3b2921 100%)}
+.mountain-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(165deg,transparent 0 52px,rgba(221,185,126,.055) 53px 54px,transparent 55px 105px);opacity:.65}
+.peak{position:absolute;bottom:-4%;width:0;height:0;border-left:clamp(170px,22vw,330px) solid transparent;border-right:clamp(170px,22vw,330px) solid transparent;border-bottom:clamp(420px,54vw,730px) solid #39332e;filter:drop-shadow(0 8px 18px #0008)}
+.peak:after{content:"";position:absolute;left:calc(clamp(170px,22vw,330px) * -.5);top:45px;width:0;height:0;border-left:clamp(170px,22vw,330px) solid transparent;border-right:clamp(170px,22vw,330px) solid transparent;border-bottom:clamp(420px,54vw,730px) solid rgba(18,19,18,.28)}
+.peak-one{right:7%;border-bottom-color:#51443a;transform:scale(1.05)}.peak-two{right:29%;bottom:-12%;border-bottom-color:#302b27;transform:scale(.82)}.peak-three{right:-12%;bottom:-18%;border-bottom-color:#67503c;transform:scale(.72)}
+.forge-glow{position:absolute;width:420px;height:220px;right:13%;bottom:5%;background:radial-gradient(ellipse,#e58a3d55,transparent 70%);filter:blur(15px)}
+.rune{position:absolute;color:#c39b65;font:42px Georgia,serif;opacity:.34;text-shadow:0 0 18px #d08b42}.rune-one{right:17%;top:20%}.rune-two{right:38%;top:35%;font-size:30px}.rune-three{right:9%;top:53%;font-size:36px}
+.tor-hero .hero-copy{padding-left:8vw}.toran-portrait{height:470px;position:relative;overflow:hidden;margin:38px 0 45px;background:radial-gradient(ellipse at 50% 70%,#98633d,#302923 55%,#191918);border:1px solid #b69a70;box-shadow:0 18px 55px rgba(48,31,20,.18)}
+.stone-titan{position:absolute;inset:0;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 8px 15px #0009)}
+.titan-chest{position:absolute;bottom:-20px;width:290px;height:330px;background:linear-gradient(100deg,#343b3b,#77756b 30%,#3d4140 55%,#202827);clip-path:polygon(25% 0,75% 0,100% 35%,86% 100%,14% 100%,0 35%);border-top:5px solid #8a8374}
+.titan-shoulders{position:absolute;bottom:220px;width:520px;height:160px;background:linear-gradient(90deg,#272e2e,#6d6c61 45%,#353b39);clip-path:polygon(0 60%,15% 5%,38% 0,50% 28%,62% 0,85% 5%,100% 60%,82% 100%,18% 100%)}
+.titan-head{position:absolute;bottom:330px;width:150px;height:155px;background:linear-gradient(110deg,#3b4240,#8a8778 45%,#303635);clip-path:polygon(25% 0,75% 0,100% 45%,78% 100%,22% 100%,0 45%);border:2px solid #a69b83}
+.eye-glow{position:absolute;bottom:410px;width:75px;height:7px;background:#d36a35;box-shadow:0 0 18px 7px #d36a35aa}
+.portrait-caption{position:absolute;bottom:0;left:0;right:0;padding:13px 18px;background:linear-gradient(transparent,#171513e8);color:#e0c49a;font:11px/1.5 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.torantor-page .section-number{color:#a87943}
+@media(max-width:850px){.tor-hero{min-height: min(760px,100svh)}.tor-hero .hero-copy{padding-top:220px;background:linear-gradient(0deg,rgba(22,18,16,.95),rgba(22,18,16,.5),transparent)}.peak-one{right:-8%}.peak-two{right:30%}.toran-portrait{height:390px}}
+@media(max-width:520px){.toran-portrait{height:330px}.titan-shoulders{transform:scale(.72);transform-origin:bottom center}.titan-chest{transform:scale(.75);transform-origin:bottom center}.titan-head{transform:scale(.8);transform-origin:bottom center}}
+
+/* Изображения страницы: файлы размещаются в папке Торантор/assets/ */
+.tor-hero{position:relative;overflow:hidden;background:#211b19}
+.tor-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}
+.tor-hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,15,14,.88) 0%,rgba(18,15,14,.56) 43%,rgba(18,15,14,.08) 100%),linear-gradient(0deg,rgba(18,15,14,.38),transparent 55%);pointer-events:none}
+.tor-hero .hero-copy{position:relative;z-index:2}
+.toran-portrait{height:auto;min-height:320px;aspect-ratio:16/10}
+.toran-portrait-image{display:block;width:100%;height:100%;min-height:320px;object-fit:cover;object-position:center 35%}
+@media(max-width:850px){.tor-hero:after{background:linear-gradient(0deg,rgba(18,15,14,.94) 0%,rgba(18,15,14,.55) 58%,rgba(18,15,14,.08) 100%)}.tor-hero-image{object-position:center center}}
